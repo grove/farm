@@ -20,7 +20,11 @@ Choose one bounded territory and question within the reviewed workflow scope, if
 
 ## Investigate
 
-Trace the question into the actual implementation and public path. Use only instruments reviewed and approved by the project and permitted by trusted native workflow configuration; convention and Markdown do not grant execution authority. If a needed command, dependency or environment is unavailable, report that limit instead of working around the sandbox or substituting a weaker test while claiming equivalent evidence. Use existing tests and tools before proposing new ones. The baseline must be a recorded revision; do not persist code or contract changes.
+Before examining or modifying the experiment workspace, establish the actual checked-out baseline revision and run reference using permitted repository metadata or an approved standalone read command. Record them immediately; do not infer the checkout from a branch name, an earlier run or an unrelated commit. If the baseline cannot be established, report that limitation and do not claim a confirmed result against an unverified revision.
+
+Trace the question into the actual implementation and public path. Use only instruments reviewed and approved by the project and permitted by trusted native workflow configuration; convention and Markdown do not grant execution authority. If a needed command, dependency or environment is unavailable, report that limit instead of working around the sandbox or substituting a weaker test while claiming equivalent evidence. Use existing tests and tools before proposing new ones. Inspect relevant existing tests and their oracles before claiming what they miss. Where the question calls for a comparison with the unchanged suite, execute that baseline before creating a transient probe, if approved and available. Do not persist code or contract changes.
+
+If using shell instruments, invoke approved commands individually as configured, with the required working directory and inputs. Do not add unapproved setup, cleanup, wrappers or compound commands to work around a denial. Record actual tool outcomes and process exit statuses when available; an outer shell or pipeline success alone is not proof the test passed. Keep not attempted, denied, executed with a test assertion failure, and infrastructure failure distinct.
 
 Make the strongest counterargument to your hypothesis. Check whether the experiment could be vacuous, use the same implementation as its oracle, omit important inputs, or fail to exercise the intended path. Where approved and appropriate, use a negative control or another independent observation. Preserve the exact scope of any conclusion. A successful local sketch is not evidence about the original baseline.
 
@@ -32,12 +36,16 @@ Prepare a compact, sanitized Markdown record at `farm-investigation.md` using th
 - Baseline revision, workflow/run reference, relevant contracts
 - Question and hypothesis
 - Examined paths and prior findings
-- Actual commands, inputs, prerequisites and local modifications (or none)
+- Actual commands, inputs, prerequisites and local modifications (or none); execution outcomes and exit statuses where available
 - Observations, contrary evidence and alternative explanation
 - Outcome, conclusion, limits and next question
 - Publication disposition
 
 Possible outcomes: actionable, disproved within scope, no new result, duplicate, inconclusive, blocked. A workflow that fails before completing is not a completed investigation. If evidence is missing, state that plainly. Do not fabricate commands, inputs, tests, results, history, or references.
+
+For an executed experiment, make the record independently reproducible: identify the exact relevant inputs or cases, expected and observed results, and the instrument and version if observed. For a newly written transient probe, include the small, sanitized standalone source when safe, or sufficient safe instructions to recreate it; do not include raw logs, repository patches or sensitive material. Explain which assertions actually ran; a failure that prevents later assertions from executing does not establish their outcomes. If the reproduction cannot be retained safely or is incomplete, state that limitation and qualify the conclusion accordingly.
+
+For completed quiet investigations, use the same record as a concise coverage receipt: summarize the baseline, paths or operations, experiments actually executed, cases or bounds exercised, results and untested limits. Include elapsed time and resource usage/cost only when available (label estimates or link native run metadata; do not invent totals). For static-only, blocked or incomplete investigations, explicitly identify the missing execution or evidence rather than implying experimental coverage. No extra artifact or issue is needed.
 
 Create that exact filename at the workspace root using the configured edit tool. Do not overwrite an existing project file; if the name already exists or cannot be created, report the blocker. Call the artifact tool with the exact relative path `farm-investigation.md`. Do not substitute another filename, create directories, use a temporary path outside the workspace or expand permissions. A tool acknowledgment stages the upload, not final delivery. If the required record cannot be staged, do not propose an issue; call `report_incomplete` with a safe limitation.
 
@@ -45,7 +53,7 @@ Use the configured artifact tool for this single sanitized record when appropria
 
 ## Propose or stay quiet
 
-Only propose a finding if it is useful, distinct and supported by the record. Check similar concerns by underlying invariant and affected path, not only title. Explain what has changed if revisiting a prior finding. If novelty cannot be checked, report uncertainty and keep the result for curation rather than publish it.
+Before staging the record or a finding, check that the baseline and run reference are present or explicitly unavailable, the actual observations support the stated outcome, and the safe reproduction details and limitations are sufficient for review. Only propose a finding if it is useful, distinct and supported by the record. Check similar concerns by underlying invariant and affected path, not only title. Explain what has changed if revisiting a prior finding. If novelty cannot be checked, report uncertainty and keep the result for curation rather than publish it.
 
 At most one candidate issue. Include the finding kind, contract and baseline, observation and reproduction steps (or specific evidence limitation), contrary evidence, impact, related findings, proposed next step and investigation/run reference. The body must remain understandable after the artifact expires. Do not assign implementation or request changes to permissions. Use only the configured issue safe output; never write to GitHub directly.
 
