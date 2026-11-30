@@ -8,7 +8,9 @@ The [long-term vision](vision.md) is continuous software cultivation: correctnes
 
 Hunter's distinctive contribution should be identifying important properties, oracles, operation sequences and production paths that conventional verification has not yet exercised. Use deterministic instruments wherever possible instead of replacing linters, fuzzers or sanitizers with a model. The first release should demonstrate consequential, reproducible discoveries at a cost and review burden maintainers consider worthwhile.
 
-Gardener remains an experimental package component, but is not required for first-release qualification. Reconsider it only when Hunter has established repeatable value and there is a distinct case for investigating conceptual complexity beyond deterministic analysis, with demonstrable benefit, behavioral preservation and affordable review.
+Farm complements [GitHub Repo Assist](https://github.com/githubnext/agentics/blob/main/docs/repo-assist.md), not competes with it as a general repository assistant. Repo Assist already investigates issues, improves tests and code, and proactively discovers work. Farm's hypothesis is that a dedicated investigation method produces additional useful, independently checkable knowledge about consequential uncertainty. Leave routine triage, dependency updates, implementation and PR maintenance to existing assistants and engineering teams. A reviewed finding can become an ordinary issue, test or design decision; no integration service or dependency on Repo Assist is required.
+
+Gardener remains an experimental package component, but is not required for first-release qualification. Reconsider it only when Hunter has established repeatable value and there is a distinct case for investigating conceptual complexity beyond deterministic analysis and Repo Assist's code and engineering improvement tasks, with demonstrable benefit, behavioral preservation and affordable review.
 
 ### Illustrative target investigations
 
@@ -49,7 +51,7 @@ For example, an illustrative receipt might read:
 
 ### Evaluation and expansion gates
 
-Compare with the project's existing verification process, not with a world without tests. Record:
+Compare with the project's existing verification process and general-purpose repository assistance, not with a world without tests or agents. Record:
 
 - **Incremental value:** consequential defects or new useful executable checks not already produced by existing CI and deterministic instruments.
 - **Review economics:** precision, novelty, materiality, time to validate or reject findings, and value relative to review effort.
@@ -58,6 +60,33 @@ Compare with the project's existing verification process, not with a world witho
 - **Safety and coverage:** whether execution limits hold and important defects are missed; use known cases, comparable baselines and sampled quiet outcomes where practical.
 
 Agree on project-specific budgets and thresholds before pilots. Reduce scope or stop if the evidence does not justify ongoing cost. No finding quotas and no inference of reliability from an absence of findings. Detailed evidence, publication and security requirements are in the [architecture](design.md).
+
+### Comparative evaluation with Repo Assist
+
+The central question is whether a specialized, evidence-driven method produces useful software knowledge that a general-purpose repository assistant would otherwise overlook, at acceptable cost and review effort. Treat this as a hypothesis to test, not an established advantage.
+
+Use existing CI and deterministic instruments as the non-agent baseline, then compare three agent configurations:
+
+| Configuration | Purpose |
+| --- | --- |
+| Repo Assist, standard task selection | Establish what ordinary repository assistance discovers during its normal mix of tasks. |
+| Repo Assist, investigation-directed command mode | Establish what a focused correctness question or mission achieves using a general-purpose assistant. |
+| Farm Hunter | Establish the added value of a dedicated contract-driven investigation, including falsification, independent oracles, counterexamples and bounded negative results. |
+
+Run repeated, independent trials on the same immutable consumer revisions and initial project knowledge. Include seeded defects missed by existing verification, misleading passing tests, clean cases, ambiguous contracts and blocked instruments, then validate on real consumer questions. Keep answer keys, earlier trial results and retained memory from leaking into independent discovery trials; distinguish blind discovery from confirmation of known findings. Test the learning loop separately using reviewed retained knowledge.
+
+Record workflow, compiler and model/engine revisions, question or command, available instruments, permissions, run limits, task selection, memory state, actual execution, output and cost. Match model, time/compute budget, relevant evidence access and permitted instruments as closely as native controls allow. Use equivalent bounded questions in directed comparisons and give autonomous modes the same starting territory or project context where possible. Do not weaken security or allow repository mutations for comparability; use disposable consumers and staged or otherwise isolated outputs, inspect changes to baseline configurations and disclose remaining differences. Standard Repo Assist is a product-level baseline with broader duties; the directed comparison is the stronger test of Farm's method. Do not attribute differences caused by task allocation, tool access or budget to the investigation method.
+
+Have maintainers independently review results against applicable contracts and reproducible observations, without knowing the producing workflow where practical. Apply the evaluation measures above to all runs, including quiet, blocked and failed runs. In particular, compare:
+
+- Novel, material, independently reproduced findings and useful executable checks missed by existing CI; distinguish discovery from repetition.
+- False positives, missed seeded cases, misleading or unsupported confidence, and reproducibility of findings.
+- Useful negative results with factual scope and evidence; do not count static inspection as executed coverage.
+- Maintainer effort and total cost per accepted finding or useful learning outcome, including setup, quiet runs and unsuccessful attempts.
+
+Agree on the decision criteria, number of trials and resource ceilings before running comparisons. Report variability, failures, confounders and limitations rather than declaring superiority from a single successful run. Keep evaluation lightweight: use native gh-aw runs, existing fixtures and a small human-reviewed rubric, not a new evaluation platform.
+
+Qualify Hunter for a separate release only if the comparison demonstrates meaningful additional value beyond both existing verification and investigation-directed Repo Assist, including any value of its constrained evidence and publication boundaries. If focused Repo Assist is sufficient, reduce scope, reuse or contribute the investigation method upstream rather than maintain a duplicative package. If the evidence is inconclusive, keep Hunter experimental and narrow or stop the pilot. Before qualifying Gardener, run an analogous comparison against deterministic analysis and standard and directed Repo Assist code/engineering improvement tasks, including cases where existing complexity is necessary. Do not require Gardener for the first release.
 
 After qualifying Hunter and onboarding, make cultivation routine through bounded recurring investigations and durable learning. Broaden into new methods, Gardener or optional factory integration only with evidence of incremental value. Explore deeper coordination or alternative runtimes only when concrete needs justify the additional complexity and risk.
 
@@ -97,11 +126,11 @@ After qualifying Hunter and onboarding, make cultivation routine through bounded
 
 ### B1. Validate Hunter on a small independent project
 
-Use a representative infrastructure library with deterministic fixtures, known logic failures missed by its initial verification, and a clean case. Hunter must install without changing its shared mission or method. Start without a `FARM.md`: discover its purpose, supported contracts and candidate tests from ordinary repository files. Where native configuration authorizes the necessary instruments, show a meaningful discovery beyond existing CI, an independently checkable reproduction and a justified quiet outcome with a coverage receipt. Repeat with a minimal local rule that narrows the investigation. Exercise ambiguous or missing documentation and an undiscovered/unauthorized test; neither should lead to an unsupported correctness claim. Compare results and cost with the existing deterministic instruments and record maintainer review time.
+Use a representative infrastructure library with deterministic fixtures, known logic failures missed by its initial verification, and a clean case. Hunter must install without changing its shared mission or method. Start without a `FARM.md`: discover its purpose, supported contracts and candidate tests from ordinary repository files. Where native configuration authorizes the necessary instruments, show a meaningful discovery beyond existing CI, an independently checkable reproduction and a justified quiet outcome with a coverage receipt. Repeat with a minimal local rule that narrows the investigation. Exercise ambiguous or missing documentation and an undiscovered/unauthorized test; neither should lead to an unsupported correctness claim. Compare results and cost with existing deterministic instruments and both Repo Assist configurations using the [comparative evaluation protocol](#comparative-evaluation-with-repo-assist), and record maintainer review time. Track Hunter qualification in [#6](https://github.com/grove/farm/issues/6) using fixtures from [#3](https://github.com/grove/farm/issues/3).
 
 ### B2. Validate a demanding second consumer
 
-Use a substantially different repository, ideally a database or distributed system such as RockStream if its maintainers choose to participate. Discover ordinary repository context and add a short `FARM.md` only for domain-specific gaps and constraints, such as explicit recovery or oracle requirements. Configure safe native execution settings only where necessary. Avoid restating existing contracts, maintaining a parallel instrument inventory or introducing domain-specific logic into Farm. Exercise real bounded correctness investigations that probe different properties or operation sequences and retain the review decisions. Compare against the project's existing CI and deterministic tools; prioritize genuine new defects rather than only rediscovering seeded examples.
+Use a substantially different repository, ideally a database or distributed system such as RockStream if its maintainers choose to participate. Discover ordinary repository context and add a short `FARM.md` only for domain-specific gaps and constraints, such as explicit recovery or oracle requirements. Configure safe native execution settings only where necessary. Avoid restating existing contracts, maintaining a parallel instrument inventory or introducing domain-specific logic into Farm. Exercise real bounded correctness investigations that probe different properties or operation sequences and retain the review decisions. Compare against the project's existing CI and deterministic tools and repeat the relevant Repo Assist comparisons under the same evaluation protocol; prioritize genuine new defects rather than only rediscovering seeded examples. Use a disposable or isolated consumer setup if Repo Assist is not approved for the live repository.
 
 ### B3. Prove the learning loop
 
@@ -137,7 +166,7 @@ Review all output paths and retained evidence; prove same-repository and maximum
 
 ## Definition of done for the first useful release
 
-- Two different representative projects install the same shared Hunter methods, with only domain guidance and native execution configuration differing. Evidence from real investigations supports incremental value over their existing verification; Gardener qualification is deferred.
+- Two different representative projects install the same shared Hunter methods, with only domain guidance and native execution configuration differing. Evidence from real investigations supports incremental value over their existing verification. Repeated comparative trials against standard and investigation-directed Repo Assist demonstrate a distinct, worthwhile contribution under agreed review and compute budgets; Gardener qualification is deferred. An inconclusive comparison does not qualify a separate Hunter release.
 - A conventionally organized project can orient and investigate without a `FARM.md`. Local knowledge can be supplied in one optional Markdown file, with no required fields, duplicate inventory or custom configuration language.
 - An existing project can use the same on-demand onboarding workflow to collect and distill relevant knowledge, review the gaps and start a real investigation with a minimal amount of maintainer input. Knowledge stays source-linked and locally owned; onboarding adds no required recurring workflow or independent runtime.
 - Installation, compilation and upgrades are reproducible against a recorded gh-aw version.
@@ -149,4 +178,4 @@ Review all output paths and retained evidence; prove same-repository and maximum
 
 ## Later, only with demonstrated demand
 
-Gardener qualification, if distinct value beyond deterministic tools and checkable preservation of behavior can be demonstrated; more reusable methods and technology-specific guidance; independent verification and draft changes under separate authority; improved novelty checks and curation; native policy and evaluation components. Evaluate existing gh-aw and third-party capabilities first. Additional executable helpers need a specific unsolved problem and a narrow reviewable boundary, preferably inside an existing job. A separate runtime or always-on service is outside the roadmap and would require a new architectural decision grounded in measured limits.
+Gardener qualification, if distinct value beyond deterministic tools and Repo Assist, and checkable preservation of behavior, can be demonstrated (see [#7](https://github.com/grove/farm/issues/7)); more reusable methods and technology-specific guidance; independent verification and draft changes under separate authority; improved novelty checks and curation; native policy and evaluation components. Evaluate existing gh-aw and third-party capabilities first. Additional executable helpers need a specific unsolved problem and a narrow reviewable boundary, preferably inside an existing job. A separate runtime or always-on service is outside the roadmap and would require a new architectural decision grounded in measured limits.
