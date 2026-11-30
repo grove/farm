@@ -8,6 +8,18 @@ Farm should be a small, reusable distribution of agentic workflows and investiga
 
 > **Status: initial design and experimental package candidate.** The package is not released or qualified for unattended use. The workflows in this repository are distribution sources, not active GitHub Actions workflows.
 
+## Relationship to Repo Assist
+
+Farm complements general-purpose repository assistants such as [GitHub Repo Assist](https://github.com/githubnext/agentics/blob/main/docs/repo-assist.md).
+
+Where Repo Assist continuously maintains and improves a repository, Farm continuously investigates the software to discover consequential uncertainties, challenge assumptions and establish evidence about its correctness, completeness and complexity.
+
+Repo Assist can investigate, improve tests and discover new work too. Farm's distinction is its specialized investigation method, not exclusive capabilities or a different runtime. Farm does not implement production changes as part of an investigation; its contribution is independently checkable evidence and reviewed knowledge that helps maintainers and implementation agents decide what work is worth doing.
+
+The two practices can operate independently or together. Maintainers can turn accepted findings into ordinary GitHub issues, regression tests, documentation or engineering decisions for Repo Assist or developers to act on. Neither project depends on the other; Farm does not dispatch Repo Assist, coordinate its work or duplicate general maintenance tasks.
+
+Farm must demonstrate incremental investigative value over existing verification and general-purpose assistants before expanding its scope. See the [comparative evaluation plan](docs/roadmap.md#comparative-evaluation-with-repo-assist).
+
 ## Two complementary perspectives
 
 | Role | Mission |
@@ -42,6 +54,7 @@ After reviewing native execution settings, run the survey (if useful), review it
 - **Configuration over implementation:** install shared methods, adapt local rules, reuse existing tests.
 - **Native over custom:** use gh-aw and GitHub features before adding scripts, services, formats or abstractions.
 - **Evidence over activity:** useful learning matters; issue counts and agent activity do not.
+- **Complementarity over duplication:** use general-purpose assistants for routine maintenance and implementation; specialize only where investigation adds demonstrated value.
 - **Local ownership:** the consuming repository owns its data, credentials, contracts, budgets, findings and decisions.
 - **Explicit authority:** proposals are not permission to change code or publish sensitive information.
 - **Scale with the project:** begin with Hunter and bounded runs. Grow attention, frequency, depth or specialization only as project needs and useful evidence justify it; scale back when they do not.
